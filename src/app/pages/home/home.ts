@@ -12,6 +12,7 @@ import { TruncatePipe } from '../../pipes/truncate-pipe';
 import { TimeNowPipe } from '../../pipes/time-now-pipe';
 import { Logger } from '../../services/logger';
 import { Posts } from '../../services/posts';
+import { FavoritesStore } from '../../state/favorites-store';
 
 @Component({
   selector: 'app-home',
@@ -91,4 +92,9 @@ export class Home {
       this.firstPostTitle.set(post.title);
     });
   }
+
+  // Step 29 — service-based store for favorites.
+  readonly favs = inject(FavoritesStore);
+  toggleFav(id: number) { this.favs.toggle(id); }
+  clearFavs() { this.favs.clear(); }
 }

@@ -341,15 +341,23 @@
 
     <p><strong>Pattern A — observable + async pipe (recommended):</strong></p>
     @if (posts$ | async; as posts) {
-      <p>Loaded {{ posts.length }} posts. First three (click a title for the detail route):</p>
+      <p>Loaded {{ posts.length }} posts. First three (click a title for the detail route, ★ to favorite):</p>
       <ul>
         @for (post of posts.slice(0, 3); track post.id) {
           <li>
+            <button (click)="toggleFav(post.id)" style="background: none; color: #c40; padding: 0; margin-right: 0.4rem;">
+              {{ favs.has(post.id) ? '★' : '☆' }}
+            </button>
             <a [routerLink]="['/posts', post.id]"><strong>{{ post.title | titlecase | truncate:50 }}</strong></a>
             — {{ post.body | truncate:80 }}
           </li>
         }
       </ul>
+      @if (!favs.isEmpty()) {
+        <p>You've favorited {{ favs.count() }} post(s).
+          <button (click)="clearFavs()">clear favorites</button>
+        </p>
+      }
     } @else {
       <p><em>Loading posts…</em></p>
     }

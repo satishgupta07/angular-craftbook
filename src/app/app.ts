@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { FavoritesStore } from './state/favorites-store';
 
 /**
  * App — the root shell. Now that we have routing, this component is just a
@@ -13,4 +14,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 })
 export class App {
   readonly year = new Date().getFullYear();
+  // Step 29 — read favorites count from the global store.
+  readonly favCount = inject(FavoritesStore).count;
 }

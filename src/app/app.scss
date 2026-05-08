@@ -32,6 +32,15 @@
     &:hover { background: #f0f4f8; }
     &.active { background: #e6f0fa; color: #0066cc; }
   }
+
+  .badge {
+    margin-left: auto;
+    background: #ffd86b;
+    color: #5b3700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+  }
 }
 
 .appfoot {
