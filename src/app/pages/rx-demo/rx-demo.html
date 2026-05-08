@@ -28,6 +28,7 @@
   <input type="text" [ngModel]="tagline()" (ngModelChange)="tagline.set($event)" />
   <p>UPPER: {{ upperTagline() }}</p>
   <p>Word count: {{ wordCount() }}</p>
+  <p>Auto-saves so far: {{ saves() }} (refresh the page — the tagline persists via <code>effect</code> + localStorage)</p>
 
   <p class="note">
     <strong>signal → observable</strong>: <code>toObservable(sig)</code> emits whenever the

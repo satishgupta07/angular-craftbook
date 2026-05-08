@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -65,7 +65,26 @@ export class RxDemo {
   readonly resultsCount = computed(() => this.resultsSig().length);
 
   // Step 28 — pure signal pipeline (no RxJS).
-  readonly tagline = signal('hello world');
+  // Read initial value from localStorage so the tagline persists across reloads.
+  readonly tagline = signal(
+    (typeof localStorage !== 'undefined' && localStorage.getItem('tagline')) || 'hello world',
+  );
   readonly upperTagline = computed(() => this.tagline().toUpperCase());
   readonly wordCount = computed(() => this.tagline().trim().split(/\s+/).filter(Boolean).length);
+
+  // Auto-save count — increments on tagline change but does NOT depend on the
+  // value (untracked) so the effect re-runs on tagline change only.
+  readonly saves = signal(0);
+
+  constructor() {
+    // effect() runs initially and re-runs whenever any signal it READS changes.
+    // We read tagline() (tracked), then bump saves with untracked() so the saves
+    // signal change doesn't itself re-trigger this effect — without untracked
+    // it would infinite-loop.
+    effect(() => {
+      const value = this.tagline();
+      if (typeof localStorage !== 'undefined') localStorage.setItem('tagline', value);
+      untracked(() => this.saves.update(n => n + 1));
+    });
+  }
 }
