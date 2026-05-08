@@ -101,6 +101,14 @@
       component's <code>imports</code> list. This is what "standalone components" means —
       no NgModule registration step needed (that's the old way, &lt; v15).
     </p>
+    <p class="note">
+      <strong>Step 9 — Lifecycle:</strong> open the browser console. You'll see
+      <code>ngOnInit</code> when the component mounts, the <code>effect</code> log on every
+      count change, and (when you toggle the component or navigate away) <code>ngOnDestroy</code>
+      and <code>DestroyRef</code> cleanup. Lifecycle hooks are class methods declared by
+      implementing the matching interface (<code>OnInit</code>, <code>OnDestroy</code>,
+      <code>OnChanges</code>, <code>AfterViewInit</code>, …).
+    </p>
   </section>
 
   <!-- Step 7 — Built-in control flow @if / @for / @switch -->
