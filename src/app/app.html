@@ -40,4 +40,22 @@
       Without brackets, the value is treated as a literal string.
     </p>
   </section>
+
+  <!-- Step 4 — Event binding (event)="handler($event)" -->
+  <section>
+    <h2>Step 4 — Event binding</h2>
+    <button (click)="handleClick()">Click me</button>
+    <p>Clicks: {{ clickCount() }}</p>
+
+    <p style="margin-top: 0.75rem;">Type into the input — last key captured via <code>$event</code>:</p>
+    <input (keydown)="handleKeydown($event)" placeholder="Press any key" />
+    <p>Last key: <strong>{{ lastKey() }}</strong></p>
+
+    <p class="note">
+      <strong>Coming from React:</strong> JSX uses camelCase <code>onClick={...}</code>;
+      Angular uses parentheses with the lowercased DOM event name <code>(click)="..."</code>.
+      The handler is a method on the component class. <code>$event</code> is the magic
+      template-only variable referring to the event object.
+    </p>
+  </section>
 </main>
