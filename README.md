@@ -254,3 +254,17 @@ ng test           # vitest unit tests
 ng build          # production build
 ng generate ...   # scaffold new components/services/etc.
 ```
+
+---
+
+## What's next
+
+You finished the craftbook. From here:
+
+- **Server-side rendering** — `ng add @angular/ssr` adds Angular's SSR/SSG support.
+- **Internationalisation** — `@angular/localize` and the `i18n` template attribute.
+- **Animations** — `@angular/animations` for declarative state-based animations.
+- **Material / CDK** — `@angular/material` for a vetted component library; `@angular/cdk` for the un-styled primitives behind it.
+- **Real backend** — replace `BlogService`'s in-memory store with HttpClient calls to your API of choice.
+- **NgRx** — for apps where the signal-based store pattern in Step 29 stops scaling, NgRx Store / SignalStore offer a more structured alternative.
+
