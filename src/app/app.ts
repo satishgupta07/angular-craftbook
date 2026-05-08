@@ -6,6 +6,7 @@ import { Counter } from './components/counter/counter';
 import { Greeting } from './components/greeting/greeting';
 import { Card } from './components/card/card';
 import { Highlight } from './directives/highlight';
+import { TruncatePipe } from './pipes/truncate-pipe';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,8 @@ import { Highlight } from './directives/highlight';
     AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe,
     // Or, in legacy code, a single CommonModule import covers them all:
     CommonModule,
+    // Custom pipes are imported and listed here too:
+    TruncatePipe,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -73,4 +76,9 @@ export class App {
 
   // An observable to demo the async pipe — emits an incrementing tick every second.
   readonly tick$ = interval(1000).pipe(map(n => n + 1));
+
+  // Step 16 — Custom pipe demo
+  readonly longCopy =
+    'Angular ships a vertically integrated stack — router, forms, HTTP, RxJS — and an opinionated CLI on top. ' +
+    'Once you internalize the dependency injection model, the rest of the framework clicks into place.';
 }

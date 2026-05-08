@@ -229,6 +229,23 @@
     </p>
   </section>
 
+  <!-- Step 16 — Custom pipe -->
+  <section>
+    <h2>Step 16 — Custom pipe</h2>
+    <p><strong>Original:</strong> {{ longCopy }}</p>
+    <p><strong>Default truncation (30):</strong> {{ longCopy | truncate }}</p>
+    <p><strong>Truncate to 60:</strong> {{ longCopy | truncate:60 }}</p>
+    <p><strong>Truncate to 80 with " (more)":</strong> {{ longCopy | truncate:80:' (more)' }}</p>
+    <p><strong>Chained with titlecase:</strong> {{ user.name | titlecase | truncate:8 }}</p>
+
+    <p class="note">
+      A custom pipe is a class that implements <code>PipeTransform</code> and is decorated
+      with <code>@Pipe</code>. The first argument of <code>transform()</code> is the value
+      on the left of the <code>|</code>; later arguments come from <code>:arg1:arg2</code>.
+      See <code>src/app/pipes/truncate-pipe.ts</code>.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
