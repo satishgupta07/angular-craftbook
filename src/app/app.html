@@ -246,6 +246,34 @@
     </p>
   </section>
 
+  <!-- Step 17 — Pure vs impure pipes -->
+  <section>
+    <h2>Step 17 — Pure vs impure pipes</h2>
+    <p>Pure pipe (truncate): <code>{{ user.name | truncate:6 }}</code></p>
+    <p>Impure pipe (timeNow):
+      <code>{{ user.name | timeNow }}</code>
+      <em> — updates every change-detection cycle. Click any button on the page and watch it change.</em>
+    </p>
+
+    <p class="note">
+      <strong>Pure pipe</strong> (default): <code>transform()</code> only re-runs when the
+      input <em>identity</em> changes — Angular caches the output. In-place mutations of
+      arrays/objects are invisible. Filtering or sorting via a pure pipe means returning
+      a new array each time.
+    </p>
+    <p class="note">
+      <strong>Impure pipe</strong> (<code>pure: false</code>): <code>transform()</code> runs
+      on every change detection cycle. Cheap to write, expensive to run. The built-in
+      <code>async</code> pipe is impure under the hood — it has to react to async emissions
+      that aren't tied to input identity.
+    </p>
+    <p class="note">
+      <strong>Modern advice:</strong> for reactive data prefer signals (
+      <code>computed()</code>) or observables (<code>async</code> pipe). Reach for impure
+      pipes only when those don't fit.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>

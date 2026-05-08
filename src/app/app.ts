@@ -7,6 +7,7 @@ import { Greeting } from './components/greeting/greeting';
 import { Card } from './components/card/card';
 import { Highlight } from './directives/highlight';
 import { TruncatePipe } from './pipes/truncate-pipe';
+import { TimeNowPipe } from './pipes/time-now-pipe';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +21,7 @@ import { TruncatePipe } from './pipes/truncate-pipe';
     CommonModule,
     // Custom pipes are imported and listed here too:
     TruncatePipe,
+    TimeNowPipe,
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
