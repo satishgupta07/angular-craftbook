@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('angular-craftbook');
+  readonly title = signal('Angular Craftbook');
+  readonly tagline = 'A step-by-step Angular learning project';
+  readonly year = new Date().getFullYear();
 }
