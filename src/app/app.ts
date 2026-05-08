@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
+import { CommonModule, AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { interval, map } from 'rxjs';
 import { Counter } from './components/counter/counter';
 import { Greeting } from './components/greeting/greeting';
 import { Card } from './components/card/card';
@@ -7,7 +9,15 @@ import { Highlight } from './directives/highlight';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, Counter, Greeting, Card, Highlight],
+  imports: [
+    FormsModule,
+    Counter, Greeting, Card,
+    Highlight,
+    // Pipes — each one is a standalone import:
+    AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe,
+    // Or, in legacy code, a single CommonModule import covers them all:
+    CommonModule,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -54,4 +64,13 @@ export class App {
   // Step 11 — receive (greet) output from <app-greeting>
   lastWave = signal<string>('');
   onGreet(message: string) { this.lastWave.set(message); }
+
+  // Step 15 — built-in pipes
+  readonly now = new Date();
+  readonly price = 12345.6789;
+  readonly progress = 0.764;
+  readonly user = { id: 42, name: 'ada lovelace', roles: ['admin', 'user'] };
+
+  // An observable to demo the async pipe — emits an incrementing tick every second.
+  readonly tick$ = interval(1000).pipe(map(n => n + 1));
 }

@@ -201,6 +201,34 @@
     </p>
   </section>
 
+  <!-- Step 15 — Built-in pipes -->
+  <section>
+    <h2>Step 15 — Built-in pipes</h2>
+    <p>Date: <code>{{ now | date }}</code></p>
+    <p>Date (custom): <code>{{ now | date:'fullDate' }}</code></p>
+    <p>Date (short time): <code>{{ now | date:'shortTime' }}</code></p>
+    <p>Currency: <code>{{ price | currency:'USD' }}</code></p>
+    <p>Currency (EUR): <code>{{ price | currency:'EUR':'symbol':'1.0-0' }}</code></p>
+    <p>Percent: <code>{{ progress | percent:'1.1-1' }}</code></p>
+    <p>Title case: <code>{{ user.name | titlecase }}</code></p>
+    <p>JSON: <code>{{ user | json }}</code></p>
+    <p>Async (ticks since you opened the page): <code>{{ tick$ | async }}</code></p>
+
+    <p class="note">
+      A <em>pipe</em> transforms a value in the template — pure, declarative, chainable.
+      Multiple pipes compose left to right: <code>value | pipe1 | pipe2:'arg'</code>.
+      The <code>async</code> pipe is the killer feature — it subscribes to an Observable,
+      renders the latest emitted value, and unsubscribes when the component dies.
+      No <code>useEffect</code> dance required.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> there's no template language, so transformations
+      are inline JS: <code>price.toLocaleString('en-US', &#123; style: 'currency', currency: 'USD' &#125;)</code>.
+      Pipes give you the same outcome with much less ceremony, and they're memoised by
+      default (pure pipes only re-run when input identity changes).
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
