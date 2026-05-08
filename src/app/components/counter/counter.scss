@@ -1,0 +1,19 @@
+.counter {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  background: #f5f7fa;
+  border-radius: 6px;
+
+  button {
+    margin-right: 0.4rem;
+    background: #0066cc;
+    color: #fff;
+    border: 0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover { background: #0055aa; }
+    &:last-child { margin-right: 0; }
+  }
+}
