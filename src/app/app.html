@@ -178,6 +178,29 @@
     </p>
   </section>
 
+  <!-- Step 14 — Custom attribute directive -->
+  <section>
+    <h2>Step 14 — Custom attribute directive</h2>
+    <p appHighlight>Hover me — default colour</p>
+    <p [appHighlight]="'#cdeaff'">Hover me — bound colour (light blue)</p>
+    <p [appHighlight]="'#ffd6d6'">Hover me — bound colour (pink)</p>
+
+    <p class="note">
+      A <em>directive</em> is a component without a template. The
+      <code>@Directive</code> decorator names a CSS selector
+      (<code>[appHighlight]</code>) — Angular instantiates the directive class once
+      per element that matches. Inject <code>ElementRef</code> to touch the host node;
+      use <code>@HostListener</code> for events and <code>@HostBinding</code> for
+      attributes/classes/styles on the host.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> there's no built-in equivalent. Custom hooks
+      that take a <code>ref</code> and add behaviour to it (<code>useHover</code>,
+      <code>useDraggable</code>) are the closest analogue. Angular makes this a first-class
+      construct with its own selector and DI scope.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
