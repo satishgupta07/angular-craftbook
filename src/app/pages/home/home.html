@@ -341,10 +341,13 @@
 
     <p><strong>Pattern A — observable + async pipe (recommended):</strong></p>
     @if (posts$ | async; as posts) {
-      <p>Loaded {{ posts.length }} posts. First three:</p>
+      <p>Loaded {{ posts.length }} posts. First three (click a title for the detail route):</p>
       <ul>
         @for (post of posts.slice(0, 3); track post.id) {
-          <li><strong>{{ post.title | titlecase | truncate:50 }}</strong> — {{ post.body | truncate:80 }}</li>
+          <li>
+            <a [routerLink]="['/posts', post.id]"><strong>{{ post.title | titlecase | truncate:50 }}</strong></a>
+            — {{ post.body | truncate:80 }}
+          </li>
         }
       </ul>
     } @else {

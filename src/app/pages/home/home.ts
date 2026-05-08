@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule, AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { interval, map, take } from 'rxjs';
 import { Counter } from '../../components/counter/counter';
 import { Greeting } from '../../components/greeting/greeting';
@@ -16,6 +17,7 @@ import { Posts } from '../../services/posts';
   selector: 'app-home',
   imports: [
     FormsModule,
+    RouterLink,
     Counter, Greeting, Card, ScopedCounter,
     Highlight,
     AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe,

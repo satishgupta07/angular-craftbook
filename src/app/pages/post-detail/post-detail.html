@@ -1,0 +1,22 @@
+<section class="post">
+  <p><a routerLink="/posts">← back to posts</a></p>
+  <h2>Post #{{ currentId() }}</h2>
+
+  @if (post$ | async; as post) {
+    @if (post) {
+      <h3>{{ post.title | titlecase }}</h3>
+      <p>{{ post.body }}</p>
+      <p class="meta">user {{ post.userId }} · post id {{ post.id }}</p>
+    } @else {
+      <p>Couldn't load that post.</p>
+    }
+  } @else {
+    <p><em>Loading…</em></p>
+  }
+
+  <p class="nav">
+    <a [routerLink]="['/posts', 1]">#1</a> ·
+    <a [routerLink]="['/posts', 2]">#2</a> ·
+    <a [routerLink]="['/posts', 3]">#3</a>
+  </p>
+</section>
