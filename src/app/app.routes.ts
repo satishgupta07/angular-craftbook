@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { PostDetail } from './pages/post-detail/post-detail';
+import { authGuard } from './guards/auth-guard';
 
 /**
  * App-level route table.
@@ -25,6 +26,15 @@ export const routes: Routes = [
 
   // Step 22 — `:id` is a dynamic param. Read it via ActivatedRoute.paramMap.
   { path: 'posts/:id', component: PostDetail, title: 'Post — Angular Craftbook' },
+
+  // Step 24 — Guarded + lazy route. Guard returns false / UrlTree to block,
+  // true to allow. canMatch and canActivate accept arrays of guards.
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/admin/admin').then(m => m.Admin),
+    title: 'Admin — Angular Craftbook',
+  },
 
   // Wildcard: anything not matched above falls through to here.
   { path: '**', redirectTo: '' },
