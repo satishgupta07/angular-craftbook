@@ -311,6 +311,30 @@
     </p>
   </section>
 
+  <!-- Step 19 — Hierarchical DI: component-scoped services -->
+  <section>
+    <h2>Step 19 — Hierarchical DI</h2>
+    <p>Two siblings, each with its own <code>LocalCounter</code> instance — change one, the other stays put:</p>
+    <app-scoped-counter label="Counter A" />
+    <app-scoped-counter label="Counter B" />
+
+    <p class="note">
+      Inside <code>scoped-counter.ts</code> we wrote
+      <code>providers: [LocalCounter]</code>. That tells Angular: "create a fresh
+      <code>LocalCounter</code> instance per <code>app-scoped-counter</code> element, and
+      make it visible to that element and its descendants." Each sibling has independent
+      state. If we'd put <code>providedIn: 'root'</code> on the service instead, both
+      counters would share state.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> the React equivalent is providing a separate
+      <code>Context.Provider</code> wrapper per subtree, each carrying its own state.
+      Angular's hierarchical injector does this lookup automatically — child components
+      ask <code>inject(LocalCounter)</code> and Angular walks up the element tree until it
+      finds a provider.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>

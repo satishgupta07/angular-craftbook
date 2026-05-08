@@ -5,6 +5,7 @@ import { interval, map } from 'rxjs';
 import { Counter } from './components/counter/counter';
 import { Greeting } from './components/greeting/greeting';
 import { Card } from './components/card/card';
+import { ScopedCounter } from './components/scoped-counter/scoped-counter';
 import { Highlight } from './directives/highlight';
 import { TruncatePipe } from './pipes/truncate-pipe';
 import { TimeNowPipe } from './pipes/time-now-pipe';
@@ -14,7 +15,7 @@ import { Logger } from './services/logger';
   selector: 'app-root',
   imports: [
     FormsModule,
-    Counter, Greeting, Card,
+    Counter, Greeting, Card, ScopedCounter,
     Highlight,
     // Pipes — each one is a standalone import:
     AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe,

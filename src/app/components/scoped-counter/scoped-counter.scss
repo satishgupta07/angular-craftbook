@@ -1,0 +1,19 @@
+.scoped {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  background: #f0f4f8;
+  border-radius: 5px;
+  margin: 0.3rem 0;
+
+  button {
+    background: #0066cc;
+    color: #fff;
+    border: 0;
+    border-radius: 3px;
+    padding: 0.15rem 0.45rem;
+    cursor: pointer;
+    &:hover { background: #0055aa; }
+  }
+}
