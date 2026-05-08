@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule, AsyncPipe, CurrencyPipe, DatePipe, JsonPipe, PercentPipe, TitleCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { interval, map } from 'rxjs';
@@ -8,6 +8,7 @@ import { Card } from './components/card/card';
 import { Highlight } from './directives/highlight';
 import { TruncatePipe } from './pipes/truncate-pipe';
 import { TimeNowPipe } from './pipes/time-now-pipe';
+import { Logger } from './services/logger';
 
 @Component({
   selector: 'app-root',
@@ -83,4 +84,17 @@ export class App {
   readonly longCopy =
     'Angular ships a vertically integrated stack — router, forms, HTTP, RxJS — and an opinionated CLI on top. ' +
     'Once you internalize the dependency injection model, the rest of the framework clicks into place.';
+
+  // Step 18 — inject() the Logger singleton.
+  // No constructor parameter, no decorator — just call inject(Type) at field-init time.
+  // Both styles work; inject() is preferred in modern Angular (cleaner, plays better with
+  // generics and is required for functional guards/interceptors/resolvers).
+  private readonly logger = inject(Logger);
+  readonly logEntries = this.logger.entries;
+
+  emitLog(level: 'info' | 'warn' | 'error') {
+    this.logger.log(`Hello from App — level=${level}`, level);
+  }
+
+  clearLog() { this.logger.clear(); }
 }

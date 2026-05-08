@@ -274,6 +274,43 @@
     </p>
   </section>
 
+  <!-- Step 18 — Service & inject() -->
+  <section>
+    <h2>Step 18 — Service &amp; <code>inject()</code></h2>
+    <button (click)="emitLog('info')">log info</button>
+    <button (click)="emitLog('warn')" style="margin: 0 0.4rem;">log warn</button>
+    <button (click)="emitLog('error')">log error</button>
+    <button (click)="clearLog()" style="margin-left: 0.4rem;">clear</button>
+
+    @if (logEntries().length === 0) {
+      <p><em>No log entries yet.</em></p>
+    } @else {
+      <ul>
+        @for (entry of logEntries(); track entry.at) {
+          <li>
+            <code>[{{ entry.level }}]</code>
+            {{ entry.at | date:'mediumTime' }} —
+            {{ entry.message }}
+          </li>
+        }
+      </ul>
+    }
+
+    <p class="note">
+      <code>@Injectable(&#123; providedIn: 'root' &#125;)</code> registers <code>Logger</code>
+      with the app's root injector. Anywhere in the app —
+      <code>private logger = inject(Logger)</code> — you get the same singleton instance.
+      The service itself uses a signal for <code>entries</code>, so the template above
+      reacts to log additions without any manual subscription.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> the closest analogue is a custom hook backed by
+      a module-scoped Zustand/Redux store. Angular's DI is type-driven (you ask for
+      <code>Logger</code>, you get a <code>Logger</code>), hierarchical, and tree-shakable
+      — no provider component to wrap your app with.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
