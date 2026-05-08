@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Greeting } from './greeting';
 
 describe('Greeting', () => {
-  let component: Greeting;
   let fixture: ComponentFixture<Greeting>;
 
   beforeEach(async () => {
@@ -12,11 +11,15 @@ describe('Greeting', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(Greeting);
-    component = fixture.componentInstance;
+    // mood is input.required — must be set via setInput before detectChanges.
+    fixture.componentRef.setInput('mood', 'happy');
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render the greeting with the provided mood', () => {
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('happy');
+    expect(text).toContain('stranger');
   });
 });

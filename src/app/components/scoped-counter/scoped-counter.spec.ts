@@ -12,11 +12,15 @@ describe('ScopedCounter', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ScopedCounter);
+    fixture.componentRef.setInput('label', 'Test');
+    fixture.detectChanges();
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('starts at 0 and increments through the scoped counter service', () => {
+    expect(component.counter.count()).toBe(0);
+    component.counter.inc();
+    expect(component.counter.count()).toBe(1);
   });
 });
