@@ -178,6 +178,45 @@
     </p>
   </section>
 
+  <!-- Step 13 — ViewEncapsulation & component styling -->
+  <section>
+    <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
+    <p>
+      Each of the cards above has CSS scoped to its template — the
+      <code>.card</code> rules live inside <code>card.scss</code> and don't leak out.
+      Open DevTools and inspect any card; you'll see Angular has rewritten selectors
+      to include a unique <code>_ngcontent-…</code> attribute. That's the default
+      encapsulation mode, <strong>Emulated</strong>.
+    </p>
+    <p>
+      The other two modes are set per-component:
+    </p>
+    <ul>
+      <li><code>ViewEncapsulation.Emulated</code> — default. Selectors get rewritten
+        to scoped attributes; mostly behaves like Shadow DOM but works without the
+        browser's shadow DOM API.</li>
+      <li><code>ViewEncapsulation.None</code> — styles leak globally. Useful for
+        third-party libraries you want to theme app-wide.</li>
+      <li><code>ViewEncapsulation.ShadowDom</code> — real shadow DOM. Maximum isolation;
+        global styles can't leak in.</li>
+    </ul>
+    <p>
+      Inside any component's stylesheet, <code>:host</code> targets the host element
+      (the <code>&lt;app-card&gt;</code> tag itself), and <code>:host(.foo)</code>
+      targets the host when it has class <code>foo</code>. See <code>card.scss</code>
+      — <code>:host &#123; display: block; &#125;</code> is the most common rule you'll
+      add to every component.
+    </p>
+
+    <p class="note">
+      <strong>Coming from React:</strong> there's no direct equivalent built into React.
+      Style isolation in React typically comes from CSS Modules, styled-components, or
+      Tailwind — all third-party. Angular ships isolation by default. The
+      <code>::ng-deep</code> combinator (deprecated but still used) is the escape hatch
+      to pierce encapsulation; reach for it sparingly.
+    </p>
+  </section>
+
   <!-- Step 7 — Built-in control flow @if / @for / @switch -->
   <section>
     <h2>Step 7 — Control flow: &#64;if, &#64;for, &#64;switch</h2>
