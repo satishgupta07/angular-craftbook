@@ -105,4 +105,53 @@
       fragments when the signal changes.
     </p>
   </section>
+
+  <!-- Step 7 — Built-in control flow @if / @for / @switch -->
+  <section>
+    <h2>Step 7 — Control flow: &#64;if, &#64;for, &#64;switch</h2>
+
+    <button (click)="toggleLogin()">Toggle login</button>
+    @if (isLoggedIn()) {
+      <p>Welcome back!</p>
+    } @else {
+      <p>Please log in.</p>
+    }
+
+    <h3 style="font-size: 0.95rem; margin-top: 1rem;">&#64;for with track</h3>
+    <ul>
+      @for (fruit of fruits(); track fruit.id) {
+        <li>{{ fruit.name }} — <em>{{ fruit.color }}</em></li>
+      } @empty {
+        <li>No fruits 🍂</li>
+      }
+    </ul>
+
+    <h3 style="font-size: 0.95rem; margin-top: 1rem;">&#64;switch</h3>
+    <button (click)="setStatus('idle')">idle</button>
+    <button (click)="setStatus('loading')" style="margin: 0 0.4rem;">loading</button>
+    <button (click)="setStatus('success')">success</button>
+    <button (click)="setStatus('error')" style="margin-left: 0.4rem;">error</button>
+    <p>
+      Status:
+      @switch (status()) {
+        @case ('idle')    { <span>⚪ idle</span> }
+        @case ('loading') { <span>⏳ loading…</span> }
+        @case ('success') { <span>✅ success</span> }
+        @case ('error')   { <span>❌ error</span> }
+      }
+    </p>
+
+    <p class="note">
+      The new built-in control flow (Angular v17+) replaces the old structural directives
+      <code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>. It's a compiler-level
+      feature — no module imports needed. <code>track</code> in <code>&#64;for</code> is the
+      direct equivalent of React's <code>key</code> prop, and it's required.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> JSX uses regular JS for control flow
+      (<code>{cond &amp;&amp; ...}</code>, <code>arr.map(...)</code>). Angular's control flow
+      lives in the template language itself — readable, statically analyzable, no need to
+      worry about wrapping fragments or maintaining keys manually.
+    </p>
+  </section>
 </main>

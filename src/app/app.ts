@@ -50,4 +50,17 @@ export class App {
   increment() { this.count.update(n => n + 1); }
   decrement() { this.count.update(n => n - 1); }
   resetCount() { this.count.set(0); }
+
+  // Step 7 — Built-in control flow @if / @for / @switch
+  isLoggedIn = signal(false);
+  toggleLogin() { this.isLoggedIn.update(v => !v); }
+
+  fruits = signal([
+    { id: 1, name: 'Apple', color: 'red' },
+    { id: 2, name: 'Banana', color: 'yellow' },
+    { id: 3, name: 'Grape', color: 'purple' },
+  ]);
+
+  status = signal<'idle' | 'loading' | 'success' | 'error'>('idle');
+  setStatus(s: 'idle' | 'loading' | 'success' | 'error') { this.status.set(s); }
 }
