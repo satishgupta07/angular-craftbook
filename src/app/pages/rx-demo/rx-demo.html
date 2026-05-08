@@ -1,0 +1,46 @@
+<section>
+  <h2>Step 27 — RxJS subjects &amp; operators</h2>
+
+  <h3>Subject (no current value)</h3>
+  <button (click)="clicks$.next()">push click</button>
+  <p>Total clicks: <strong>{{ clickCount$ | async }}</strong></p>
+
+  <h3>BehaviorSubject (has current value, replayed to late subscribers)</h3>
+  <button (click)="bump()">+1</button>
+  <p>counter$: {{ counter$ | async }}</p>
+
+  <h3>ReplaySubject(3) — last three emissions</h3>
+  <button (click)="postChat()">post message</button>
+  <pre>chatlog$ → {{ chatlog$ | async }}</pre>
+
+  <h3>Search with debounceTime + switchMap</h3>
+  <input type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" placeholder="type at least 2 chars" />
+  <p>{{ resultsCount() }} match(es).</p>
+  <ul>
+    @for (p of resultsSig().slice(0, 5); track p.id) {
+      <li>#{{ p.id }} — {{ p.title }}</li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2>Step 28 — Signals (and interop with RxJS)</h2>
+  <input type="text" [ngModel]="tagline()" (ngModelChange)="tagline.set($event)" />
+  <p>UPPER: {{ upperTagline() }}</p>
+  <p>Word count: {{ wordCount() }}</p>
+
+  <p class="note">
+    <strong>signal → observable</strong>: <code>toObservable(sig)</code> emits whenever the
+    signal changes. Useful when you need RxJS operators (debounceTime, switchMap, etc.).
+    <strong>observable → signal</strong>: <code>toSignal(obs$)</code> subscribes once and
+    exposes the latest emission as a signal — drops cleanly into <code>computed()</code>
+    and template <code>{{ '{{' }} sig() {{ '}}' }}</code> reads. Both live in
+    <code>@angular/core/rxjs-interop</code>.
+  </p>
+  <p class="note">
+    <strong>When to choose what:</strong> reach for <em>signals</em> for synchronous,
+    component-local state and derivations. Reach for <em>RxJS</em> when you need
+    multi-event streams (HTTP responses, websockets, debounced inputs, cancellation).
+    They co-exist — interop functions bridge the boundary.
+  </p>
+</section>

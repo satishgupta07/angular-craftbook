@@ -34,6 +34,13 @@ export const routes: Routes = [
     title: 'Forms — Angular Craftbook',
   },
 
+  // Step 27/28 — RxJS + Signals playground.
+  {
+    path: 'rx',
+    loadComponent: () => import('./pages/rx-demo/rx-demo').then(m => m.RxDemo),
+    title: 'RxJS — Angular Craftbook',
+  },
+
   // Step 24 — Guarded + lazy route. Guard returns false / UrlTree to block,
   // true to allow. canMatch and canActivate accept arrays of guards.
   {
