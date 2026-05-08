@@ -55,6 +55,13 @@ export const routes: Routes = [
     title: 'Log in — Angular Craftbook',
   },
 
+  // Step 34 — Blog detail by slug.
+  {
+    path: 'blog/:slug',
+    loadComponent: () => import('./features/blog/blog-detail').then(m => m.BlogDetail),
+    title: 'Post — Angular Craftbook',
+  },
+
   // Step 24 — Guarded + lazy route. Guard returns false / UrlTree to block,
   // true to allow. canMatch and canActivate accept arrays of guards.
   {
