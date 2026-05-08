@@ -2,10 +2,11 @@ import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Counter } from './components/counter/counter';
 import { Greeting } from './components/greeting/greeting';
+import { Card } from './components/card/card';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, Counter, Greeting],
+  imports: [FormsModule, Counter, Greeting, Card],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -1,0 +1,16 @@
+<article class="card" [attr.data-variant]="variant()">
+  <!-- Slot 1 — explicit, named -->
+  <header class="card__header">
+    <ng-content select="[card-title]" />
+  </header>
+
+  <!-- Slot 2 — default. Anything not matching another <ng-content> lands here. -->
+  <div class="card__body">
+    <ng-content />
+  </div>
+
+  <!-- Slot 3 — explicit, named -->
+  <footer class="card__footer">
+    <ng-content select="[card-actions]" />
+  </footer>
+</article>

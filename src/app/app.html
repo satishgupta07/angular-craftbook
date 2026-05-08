@@ -142,6 +142,42 @@
     </p>
   </section>
 
+  <!-- Step 12 — Content projection with <ng-content> -->
+  <section>
+    <h2>Step 12 — Content projection</h2>
+
+    <app-card variant="info">
+      <span card-title>Did you know?</span>
+      <p>Angular's <code>&lt;ng-content&gt;</code> is the equivalent of React's <code>children</code> prop —
+      with the bonus of <em>multi-slot</em> projection via CSS selectors.</p>
+      <ng-container card-actions>
+        <button>Learn more</button>
+        <button>Dismiss</button>
+      </ng-container>
+    </app-card>
+
+    <app-card variant="warn">
+      <span card-title>Heads up</span>
+      <p>The <code>select</code> attribute on <code>&lt;ng-content&gt;</code> picks elements that
+      match a CSS selector. Anything that doesn't match a selected slot lands in the default slot.</p>
+    </app-card>
+
+    <app-card variant="danger">
+      <span card-title>Danger</span>
+      <p>The default slot ate this paragraph because nothing matches <code>[card-title]</code> below it.</p>
+      <ng-container card-actions>
+        <button>OK</button>
+      </ng-container>
+    </app-card>
+
+    <p class="note">
+      <strong>Coming from React:</strong> the default slot is just like
+      <code>props.children</code>. Multi-slot projection is what people reach for
+      "render-prop" / "compound component" patterns to do in React. In Angular it's a
+      one-liner: <code>&lt;ng-content select="[card-title]" /&gt;</code>.
+    </p>
+  </section>
+
   <!-- Step 7 — Built-in control flow @if / @for / @switch -->
   <section>
     <h2>Step 7 — Control flow: &#64;if, &#64;for, &#64;switch</h2>

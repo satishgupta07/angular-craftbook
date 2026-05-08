@@ -1,0 +1,19 @@
+:host { display: block; }
+
+.card {
+  border: 1px solid #d0d7de;
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+  background: #fff;
+
+  &[data-variant="info"]   { border-left-color: #0066cc; }
+  &[data-variant="warn"]   { border-left-color: #d97706; background: #fffbeb; }
+  &[data-variant="danger"] { border-left-color: #dc2626; background: #fef2f2; }
+
+  &__header { font-weight: 600; margin-bottom: 0.4rem; }
+  &__footer { margin-top: 0.6rem; display: flex; gap: 0.4rem; }
+  &__footer:empty { display: none; }
+  &__header:empty { display: none; }
+}
