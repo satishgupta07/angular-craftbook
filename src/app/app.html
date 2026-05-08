@@ -7,6 +7,12 @@
   <a routerLink="/blog" routerLinkActive="active">Blog</a>
   <a routerLink="/admin" routerLinkActive="active">Admin</a>
   <span class="badge">★ {{ favCount() }}</span>
+  @if (auth.isAuthed()) {
+    <span class="who">{{ auth.user()?.username }}</span>
+    <a (click)="auth.logout()" style="cursor: pointer;">Log out</a>
+  } @else {
+    <a routerLink="/login" routerLinkActive="active">Log in</a>
+  }
 </nav>
 
 <router-outlet />
