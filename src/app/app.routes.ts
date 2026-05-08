@@ -41,6 +41,13 @@ export const routes: Routes = [
     title: 'RxJS — Angular Craftbook',
   },
 
+  // Step 32 — Capstone blog. Lazy-loaded.
+  {
+    path: 'blog',
+    loadComponent: () => import('./features/blog/blog-list').then(m => m.BlogList),
+    title: 'Blog — Angular Craftbook',
+  },
+
   // Step 24 — Guarded + lazy route. Guard returns false / UrlTree to block,
   // true to allow. canMatch and canActivate accept arrays of guards.
   {
