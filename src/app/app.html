@@ -34,7 +34,7 @@
     <span [class]="highlightClass">Highlighted text</span>
 
     <p class="note">
-      <strong>Coming from React:</strong> in JSX you write <code>src={url}</code>;
+      <strong>Coming from React:</strong> in JSX you write <code>src=&#123;url&#125;</code>;
       in Angular you write <code>[src]="url"</code>. The brackets mean
       "evaluate the right side as an expression and assign to the DOM property."
       Without brackets, the value is treated as a literal string.
@@ -52,7 +52,7 @@
     <p>Last key: <strong>{{ lastKey() }}</strong></p>
 
     <p class="note">
-      <strong>Coming from React:</strong> JSX uses camelCase <code>onClick={...}</code>;
+      <strong>Coming from React:</strong> JSX uses camelCase <code>onClick=&#123;...&#125;</code>;
       Angular uses parentheses with the lowercased DOM event name <code>(click)="..."</code>.
       The handler is a method on the component class. <code>$event</code> is the magic
       template-only variable referring to the event object.
@@ -77,7 +77,7 @@
     <p class="note">
       <strong>Coming from React:</strong> there are no controlled/uncontrolled inputs
       in Angular — two-way binding is built in. React's
-      <code>value={x} onChange={e =&gt; setX(e.target.value)}</code> compresses to
+      <code>value=&#123;x&#125; onChange=&#123;e =&gt; setX(e.target.value)&#125;</code> compresses to
       <code>[(ngModel)]="x"</code>.
     </p>
   </section>
@@ -122,7 +122,7 @@
       The new <code>input()</code> function returns a read-only signal. <code>name</code>
       has a default; <code>mood</code> is <code>input.required&lt;T&gt;()</code> — the
       compiler errors if a parent forgets to pass it. Inside the child, read with
-      <code>this.name()</code>; in templates, with <code>{{ name() }}</code>.
+      <code>this.name()</code>; in templates, with <code>{{ '{{' }} name() {{ '}}' }}</code>.
     </p>
     <p class="note">
       <strong>Coming from React:</strong> inputs are React props. The big difference is
@@ -175,7 +175,7 @@
     </p>
     <p class="note">
       <strong>Coming from React:</strong> JSX uses regular JS for control flow
-      (<code>{cond &amp;&amp; ...}</code>, <code>arr.map(...)</code>). Angular's control flow
+      (<code>&#123;cond &amp;&amp; ...&#125;</code>, <code>arr.map(...)</code>). Angular's control flow
       lives in the template language itself — readable, statically analyzable, no need to
       worry about wrapping fragments or maintaining keys manually.
     </p>
