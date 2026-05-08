@@ -75,3 +75,62 @@
     Quick to write, harder to test or compose dynamic fields with.
   </p>
 </section>
+
+<section>
+  <h2>Step 26 — Reactive forms</h2>
+
+  <form [formGroup]="profile" (ngSubmit)="submitProfile()" class="stack">
+    <label>
+      Handle (lowercase, alphanumeric / underscore)
+      <input type="text" formControlName="handle" />
+      @if (profile.controls.handle.touched && profile.controls.handle.invalid) {
+        <small class="err">
+          @if (profile.controls.handle.hasError('required')) { Handle is required. }
+          @if (profile.controls.handle.hasError('pattern'))  { Lowercase letters, numbers, underscore only. }
+        </small>
+      }
+    </label>
+
+    <label>
+      Bio (≤140 chars)
+      <input type="text" formControlName="bio" />
+      @if (profile.controls.bio.touched && profile.controls.bio.invalid) {
+        <small class="err">Bio is too long.</small>
+      }
+    </label>
+
+    <fieldset formGroupName="notify" class="stack">
+      <legend>Notifications</legend>
+      <label class="row">
+        <input type="checkbox" formControlName="email" /> Email
+      </label>
+      <label class="row">
+        <input type="checkbox" formControlName="sms" /> SMS
+      </label>
+    </fieldset>
+
+    <div>
+      <button type="submit" [disabled]="profile.invalid">Submit</button>
+      <button type="button" (click)="resetProfile()" style="margin-left: 0.5rem;">Reset</button>
+    </div>
+  </form>
+
+  <p>Form valid: <strong>{{ profile.valid }}</strong> · dirty: {{ profile.dirty }}</p>
+  <p>Live value: <code>{{ profile.value | json }}</code></p>
+  @if (reactiveSubmit()) {
+    <p>Last submission: <code>{{ reactiveSubmit() | json }}</code></p>
+  }
+
+  <p class="note">
+    <strong>Reactive</strong> forms put the source of truth in TypeScript:
+    <code>FormGroup</code> / <code>FormControl</code> objects you compose by hand
+    (or via <code>FormBuilder</code>). The template just binds to control names with
+    <code>formControlName="..."</code>. Strongly typed (<code>nonNullable</code>),
+    easy to unit-test, easy to build dynamic fields. Trade: more ceremony for simple forms.
+  </p>
+  <p class="note">
+    <strong>Coming from React:</strong> reactive forms are conceptually like
+    React Hook Form — declarative schema, decoupled from the DOM. Template-driven
+    forms are like uncontrolled inputs with <code>defaultValue</code> + a ref.
+  </p>
+</section>
