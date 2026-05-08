@@ -81,4 +81,28 @@
       <code>[(ngModel)]="x"</code>.
     </p>
   </section>
+
+  <!-- Step 6 — Signals, computed, effect -->
+  <section>
+    <h2>Step 6 — Signals, computed, effect</h2>
+    <p>Count: <strong>{{ count() }}</strong></p>
+    <p>Doubled: {{ doubled() }} · Parity: {{ parity() }}</p>
+    <button (click)="decrement()">−</button>
+    <button (click)="increment()" style="margin: 0 0.4rem;">+</button>
+    <button (click)="resetCount()">reset</button>
+
+    <p class="note">
+      <code>signal(0)</code> creates a reactive cell. Read it with <code>count()</code>;
+      write with <code>count.set(5)</code> or <code>count.update(n =&gt; n + 1)</code>.
+      <code>computed</code> derives a new signal that recomputes only when its sources change.
+      <code>effect</code> runs side effects whenever signals it reads update — open the
+      browser console and watch the log as you click.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> a signal is closer to MobX <code>observable</code>
+      than to <code>useState</code>. There is no re-render of the component function —
+      Angular tracks which signals each template fragment reads, and updates only those
+      fragments when the signal changes.
+    </p>
+  </section>
 </main>
