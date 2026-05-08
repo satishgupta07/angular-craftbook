@@ -58,4 +58,27 @@
       template-only variable referring to the event object.
     </p>
   </section>
+
+  <!-- Step 5 — Two-way binding [(ngModel)] (banana-in-a-box) -->
+  <section>
+    <h2>Step 5 — Two-way binding</h2>
+    <label>
+      Username:
+      <input [(ngModel)]="username" name="username" placeholder="Type your name" />
+    </label>
+    <p>Hello, <strong>{{ username || 'stranger' }}</strong>!</p>
+
+    <p class="note">
+      <strong>Banana in a box:</strong> <code>[(ngModel)]</code> is sugar for
+      <code>[ngModel]="x"</code> + <code>(ngModelChange)="x = $event"</code> —
+      property binding <em>and</em> event binding combined. Requires
+      <code>FormsModule</code> in the component's <code>imports</code>.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> there are no controlled/uncontrolled inputs
+      in Angular — two-way binding is built in. React's
+      <code>value={x} onChange={e =&gt; setX(e.target.value)}</code> compresses to
+      <code>[(ngModel)]="x"</code>.
+    </p>
+  </section>
 </main>
