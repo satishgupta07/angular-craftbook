@@ -10,6 +10,8 @@ import { Highlight } from './directives/highlight';
 import { TruncatePipe } from './pipes/truncate-pipe';
 import { TimeNowPipe } from './pipes/time-now-pipe';
 import { Logger } from './services/logger';
+import { Posts } from './services/posts';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -98,4 +100,18 @@ export class App {
   }
 
   clearLog() { this.logger.clear(); }
+
+  // Step 20 — HttpClient via the Posts service.
+  // Two patterns shown:
+  //   posts$  — cold observable; consume via | async in the template.
+  //   loadFirst() — manual subscribe with take(1) for one-shot fetches.
+  private readonly postsApi = inject(Posts);
+  readonly posts$ = this.postsApi.list();
+
+  firstPostTitle = signal<string>('');
+  loadFirst() {
+    this.postsApi.get(1).pipe(take(1)).subscribe(post => {
+      this.firstPostTitle.set(post.title);
+    });
+  }
 }

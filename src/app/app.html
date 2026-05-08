@@ -335,6 +335,46 @@
     </p>
   </section>
 
+  <!-- Step 20 — HttpClient + Observables -->
+  <section>
+    <h2>Step 20 — HttpClient &amp; Observables</h2>
+
+    <p><strong>Pattern A — observable + async pipe (recommended):</strong></p>
+    @if (posts$ | async; as posts) {
+      <p>Loaded {{ posts.length }} posts. First three:</p>
+      <ul>
+        @for (post of posts.slice(0, 3); track post.id) {
+          <li><strong>{{ post.title | titlecase | truncate:50 }}</strong> — {{ post.body | truncate:80 }}</li>
+        }
+      </ul>
+    } @else {
+      <p><em>Loading posts…</em></p>
+    }
+
+    <p><strong>Pattern B — manual subscribe:</strong></p>
+    <button (click)="loadFirst()">Fetch post #1</button>
+    @if (firstPostTitle()) {
+      <p>Title: {{ firstPostTitle() }}</p>
+    }
+
+    <p class="note">
+      <code>provideHttpClient(withFetch())</code> in <code>app.config.ts</code> registers
+      <code>HttpClient</code> globally and tells it to use the browser Fetch API.
+      <code>http.get&lt;T&gt;(...)</code> returns a typed <code>Observable&lt;T&gt;</code> —
+      cold by default, so nothing happens until something subscribes. The
+      <code>async</code> pipe is the cleanest subscriber: it auto-unsubscribes when the
+      template stops rendering, and works seamlessly with <code>&#64;if … as</code> for
+      narrowed-type rendering.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> picture the merger of <code>fetch()</code> and
+      <code>react-query</code> minus the cache layer — typed responses, automatic cleanup,
+      first-class operators (<code>map</code>, <code>switchMap</code>, <code>retry</code>)
+      via RxJS. For full caching/refetching, layer something like
+      <code>@ngrx/data</code> or roll your own with <code>shareReplay</code>.
+    </p>
+  </section>
+
   <!-- Step 13 — ViewEncapsulation & component styling -->
   <section>
     <h2>Step 13 — ViewEncapsulation &amp; <code>:host</code></h2>
