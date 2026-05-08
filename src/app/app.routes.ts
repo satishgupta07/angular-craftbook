@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { PostDetail } from './pages/post-detail/post-detail';
 import { authGuard } from './guards/auth-guard';
+import { blogAuthGuard } from './features/auth/auth.guard';
 
 /**
  * App-level route table.
@@ -53,6 +54,21 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./features/auth/login').then(m => m.Login),
     title: 'Log in — Angular Craftbook',
+  },
+
+  // Step 35 — Authoring routes (auth-guarded). Order matters: 'blog/new' must
+  // come before 'blog/:slug', otherwise 'new' would match the slug param.
+  {
+    path: 'blog/new',
+    canActivate: [blogAuthGuard],
+    loadComponent: () => import('./features/blog/blog-edit').then(m => m.BlogEdit),
+    title: 'New post — Angular Craftbook',
+  },
+  {
+    path: 'blog/:slug/edit',
+    canActivate: [blogAuthGuard],
+    loadComponent: () => import('./features/blog/blog-edit').then(m => m.BlogEdit),
+    title: 'Edit post — Angular Craftbook',
   },
 
   // Step 34 — Blog detail by slug.
