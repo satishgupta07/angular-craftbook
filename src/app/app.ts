@@ -48,4 +48,8 @@ export class App {
 
   status = signal<'idle' | 'loading' | 'success' | 'error'>('idle');
   setStatus(s: 'idle' | 'loading' | 'success' | 'error') { this.status.set(s); }
+
+  // Step 11 — receive (greet) output from <app-greeting>
+  lastWave = signal<string>('');
+  onGreet(message: string) { this.lastWave.set(message); }
 }

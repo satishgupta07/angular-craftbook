@@ -114,9 +114,13 @@
   <!-- Step 10 — @Input via input() / input.required() -->
   <section>
     <h2>Step 10 — &#64;Input (signal-based)</h2>
-    <app-greeting [name]="username || 'friend'" mood="happy" />
-    <app-greeting mood="neutral" />
-    <app-greeting [name]="'Bob'" mood="grumpy" />
+    <app-greeting [name]="username || 'friend'" mood="happy" (greet)="onGreet($event)" />
+    <app-greeting mood="neutral" (greet)="onGreet($event)" />
+    <app-greeting [name]="'Bob'" mood="grumpy" (greet)="onGreet($event)" />
+
+    @if (lastWave()) {
+      <p>Last wave: <em>{{ lastWave() }}</em></p>
+    }
 
     <p class="note">
       The new <code>input()</code> function returns a read-only signal. <code>name</code>
@@ -125,10 +129,16 @@
       <code>this.name()</code>; in templates, with <code>{{ '{{' }} name() {{ '}}' }}</code>.
     </p>
     <p class="note">
-      <strong>Coming from React:</strong> inputs are React props. The big difference is
-      <em>brackets</em>: <code>mood="happy"</code> passes the string literal "happy";
-      <code>[mood]="moodVar"</code> evaluates the expression. Forget the brackets and you'll
-      pass the string <code>"moodVar"</code> instead of the variable's value.
+      <strong>Step 11 — &#64;Output via <code>output&lt;T&gt;()</code>:</strong> the child
+      emits with <code>greet.emit(value)</code>; the parent listens with
+      <code>(greet)="onGreet($event)"</code>. Click any "wave" button above to fire it.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> inputs are React props. Outputs are React's
+      "callback prop" pattern (<code>onChange</code>, <code>onSubmit</code>, …) but
+      formalized as a separate channel. The big syntactic difference is brackets:
+      <code>[name]="x"</code> for inputs (property binding),
+      <code>(greet)="h($event)"</code> for outputs (event binding).
     </p>
   </section>
 

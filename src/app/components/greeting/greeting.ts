@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-greeting',
@@ -22,4 +22,12 @@ export class Greeting {
       case 'grumpy':  return '😒';
     }
   });
+
+  // output() — the modern signal-era @Output. Returns an OutputEmitterRef.
+  // Parent listens with (greet)="handler($event)". Type the payload as a generic.
+  readonly greet = output<string>();
+
+  sayHi() {
+    this.greet.emit(`Hi from ${this.name()}!`);
+  }
 }
