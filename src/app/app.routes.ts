@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { About } from './pages/about/about';
 import { PostDetail } from './pages/post-detail/post-detail';
 
 /**
@@ -12,9 +11,21 @@ import { PostDetail } from './pages/post-detail/post-detail';
  */
 export const routes: Routes = [
   { path: '', component: Home, title: 'Home — Angular Craftbook' },
-  { path: 'about', component: About, title: 'About — Angular Craftbook' },
+
+  // Step 23 — Lazy-loaded route.
+  // `loadComponent` returns a dynamic import. Angular puts the About component
+  // (and everything it transitively imports) into a separate JS chunk that's
+  // fetched only when the user navigates to /about. Open DevTools → Network →
+  // click "About" and watch a new chunk download.
+  {
+    path: 'about',
+    loadComponent: () => import('./pages/about/about').then(m => m.About),
+    title: 'About — Angular Craftbook',
+  },
+
   // Step 22 — `:id` is a dynamic param. Read it via ActivatedRoute.paramMap.
   { path: 'posts/:id', component: PostDetail, title: 'Post — Angular Craftbook' },
+
   // Wildcard: anything not matched above falls through to here.
   { path: '**', redirectTo: '' },
 ];
