@@ -16,4 +16,28 @@
       no assignments, no <code>new</code>, no chaining with <code>;</code>.
     </p>
   </section>
+
+  <!-- Step 3 — Property binding [prop]="expr" -->
+  <section>
+    <h2>Step 3 — Property binding</h2>
+    <p><code>[src]</code> binds to the DOM <em>property</em>, not the HTML attribute:</p>
+    <img [src]="logoUrl" alt="Angular logo" width="48" height="48" />
+
+    <p style="margin-top: 0.75rem;">
+      <code>[disabled]</code> takes a boolean expression:
+    </p>
+    <button [disabled]="buttonDisabled">I'm disabled via [disabled]</button>
+
+    <p style="margin-top: 0.75rem;">
+      <code>[class]</code> and <code>[style]</code> bind dynamically:
+    </p>
+    <span [class]="highlightClass">Highlighted text</span>
+
+    <p class="note">
+      <strong>Coming from React:</strong> in JSX you write <code>src={url}</code>;
+      in Angular you write <code>[src]="url"</code>. The brackets mean
+      "evaluate the right side as an expression and assign to the DOM property."
+      Without brackets, the value is treated as a literal string.
+    </p>
+  </section>
 </main>
