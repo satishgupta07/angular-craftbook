@@ -27,6 +27,13 @@ export const routes: Routes = [
   // Step 22 — `:id` is a dynamic param. Read it via ActivatedRoute.paramMap.
   { path: 'posts/:id', component: PostDetail, title: 'Post — Angular Craftbook' },
 
+  // Step 25/26 — Forms playground.
+  {
+    path: 'forms',
+    loadComponent: () => import('./pages/forms-demo/forms-demo').then(m => m.FormsDemo),
+    title: 'Forms — Angular Craftbook',
+  },
+
   // Step 24 — Guarded + lazy route. Guard returns false / UrlTree to block,
   // true to allow. canMatch and canActivate accept arrays of guards.
   {

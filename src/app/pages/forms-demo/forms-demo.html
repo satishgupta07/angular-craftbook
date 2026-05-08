@@ -1,0 +1,77 @@
+<section>
+  <h2>Step 25 — Template-driven forms</h2>
+
+  <form #signup="ngForm" (ngSubmit)="onSubmit(signup)" class="stack">
+    <label>
+      Name
+      <input
+        type="text"
+        name="name"
+        [ngModel]="model().name"
+        (ngModelChange)="patch('name', $event)"
+        required
+        minlength="2"
+        #nameField="ngModel"
+      />
+      @if (nameField.touched && nameField.invalid) {
+        <small class="err">Name must be at least 2 characters.</small>
+      }
+    </label>
+
+    <label>
+      Email
+      <input
+        type="email"
+        name="email"
+        [ngModel]="model().email"
+        (ngModelChange)="patch('email', $event)"
+        required
+        email
+        #emailField="ngModel"
+      />
+      @if (emailField.touched && emailField.invalid) {
+        <small class="err">Enter a valid email.</small>
+      }
+    </label>
+
+    <label>
+      Age
+      <input
+        type="number"
+        name="age"
+        [ngModel]="model().age"
+        (ngModelChange)="patch('age', $event)"
+        min="13"
+      />
+    </label>
+
+    <label class="row">
+      <input
+        type="checkbox"
+        name="acceptTerms"
+        [ngModel]="model().acceptTerms"
+        (ngModelChange)="patch('acceptTerms', $event)"
+        required
+      />
+      I accept the terms
+    </label>
+
+    <button type="submit" [disabled]="signup.invalid">Submit</button>
+  </form>
+
+  <p>Form valid: <strong>{{ signup.valid }}</strong> · dirty: {{ signup.dirty }}</p>
+  <p>Live model: <code>{{ model() | json }}</code></p>
+
+  @if (lastSubmit()) {
+    <p>Last submission: <code>{{ lastSubmit() | json }}</code></p>
+  }
+
+  <p class="note">
+    <strong>Template-driven</strong> forms put the source of truth in the template:
+    <code>[(ngModel)]</code> wires up two-way binding, and Angular silently builds an
+    <code>NgForm</code> behind the scenes that you can grab with the
+    <code>#signup="ngForm"</code> template reference. Validation comes from HTML5
+    attributes (<code>required</code>, <code>minlength</code>, <code>email</code>).
+    Quick to write, harder to test or compose dynamic fields with.
+  </p>
+</section>
