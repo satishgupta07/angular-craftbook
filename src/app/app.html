@@ -111,6 +111,27 @@
     </p>
   </section>
 
+  <!-- Step 10 — @Input via input() / input.required() -->
+  <section>
+    <h2>Step 10 — &#64;Input (signal-based)</h2>
+    <app-greeting [name]="username || 'friend'" mood="happy" />
+    <app-greeting mood="neutral" />
+    <app-greeting [name]="'Bob'" mood="grumpy" />
+
+    <p class="note">
+      The new <code>input()</code> function returns a read-only signal. <code>name</code>
+      has a default; <code>mood</code> is <code>input.required&lt;T&gt;()</code> — the
+      compiler errors if a parent forgets to pass it. Inside the child, read with
+      <code>this.name()</code>; in templates, with <code>{{ name() }}</code>.
+    </p>
+    <p class="note">
+      <strong>Coming from React:</strong> inputs are React props. The big difference is
+      <em>brackets</em>: <code>mood="happy"</code> passes the string literal "happy";
+      <code>[mood]="moodVar"</code> evaluates the expression. Forget the brackets and you'll
+      pass the string <code>"moodVar"</code> instead of the variable's value.
+    </p>
+  </section>
+
   <!-- Step 7 — Built-in control flow @if / @for / @switch -->
   <section>
     <h2>Step 7 — Control flow: &#64;if, &#64;for, &#64;switch</h2>
